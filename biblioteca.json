@@ -1,0 +1,599 @@
+[
+ {
+  "id": "ana-combate",
+  "n": "Ana Miller, combate",
+  "g": "Jogadores",
+  "base": 2,
+  "t": "peca",
+  "mm": [
+   30,
+   30,
+   37.7
+  ]
+ },
+ {
+  "id": "ana-furtiva",
+  "n": "Ana Miller, furtiva",
+  "g": "Jogadores",
+  "base": 2,
+  "t": "peca",
+  "mm": [
+   30,
+   30,
+   28.698
+  ]
+ },
+ {
+  "id": "ana-repouso",
+  "n": "Ana Miller, repouso",
+  "g": "Jogadores",
+  "base": 2,
+  "t": "peca",
+  "mm": [
+   30,
+   30,
+   42.8
+  ]
+ },
+ {
+  "id": "jack-combate",
+  "n": "Jack Dawkins, combate",
+  "g": "Jogadores",
+  "base": 2,
+  "t": "peca",
+  "mm": [
+   30,
+   30,
+   36.8
+  ]
+ },
+ {
+  "id": "jack-furtivo",
+  "n": "Jack Dawkins, furtivo",
+  "g": "Jogadores",
+  "base": 2,
+  "t": "peca",
+  "mm": [
+   30,
+   30,
+   26.897
+  ]
+ },
+ {
+  "id": "jack-repouso",
+  "n": "Jack Dawkins, repouso",
+  "g": "Jogadores",
+  "base": 2,
+  "t": "peca",
+  "mm": [
+   30,
+   30,
+   42.19
+  ]
+ },
+ {
+  "id": "pt-combate",
+  "n": "Ptaysanwee, combate",
+  "g": "Jogadores",
+  "base": 2,
+  "t": "peca",
+  "mm": [
+   30,
+   30,
+   47.142
+  ]
+ },
+ {
+  "id": "pt-furtivo",
+  "n": "Ptaysanwee, furtivo",
+  "g": "Jogadores",
+  "base": 2,
+  "t": "peca",
+  "mm": [
+   30,
+   30,
+   34.306
+  ]
+ },
+ {
+  "id": "pt-repouso",
+  "n": "Ptaysanwee, repouso",
+  "g": "Jogadores",
+  "base": 2,
+  "t": "peca",
+  "mm": [
+   30,
+   30,
+   48.981
+  ]
+ },
+ {
+  "id": "sol-combate",
+  "n": "Solomon Crowley, combate",
+  "g": "Jogadores",
+  "base": 2,
+  "t": "peca",
+  "mm": [
+   31.953,
+   30,
+   42.185
+  ]
+ },
+ {
+  "id": "sol-furtivo",
+  "n": "Solomon Crowley, furtivo",
+  "g": "Jogadores",
+  "base": 2,
+  "t": "peca",
+  "mm": [
+   31.429,
+   30,
+   31.617
+  ]
+ },
+ {
+  "id": "sol-repouso",
+  "n": "Solomon Crowley, repouso",
+  "g": "Jogadores",
+  "base": 2,
+  "t": "peca",
+  "mm": [
+   30,
+   30,
+   47.993
+  ]
+ },
+ {
+  "id": "delegado",
+  "n": "Delegado (xerife)",
+  "g": "Mestre",
+  "base": 2,
+  "t": "peca",
+  "mm": [
+   30,
+   30,
+   46
+  ]
+ },
+ {
+  "id": "peao-ana-miller",
+  "n": "Ana Miller, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   28.38,
+   28.38,
+   47.499
+  ]
+ },
+ {
+  "id": "peao-apostador",
+  "n": "Apostador, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   29.974,
+   28.38,
+   47.497
+  ]
+ },
+ {
+  "id": "peao-capanga-de-cartucheira",
+  "n": "Capanga de cartucheira, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   30.01,
+   28.38,
+   47.495
+  ]
+ },
+ {
+  "id": "peao-capanga-de-chapeucoco",
+  "n": "Capanga de chapéu-coco, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   29.166,
+   28.38,
+   47.5
+  ]
+ },
+ {
+  "id": "peao-clarissa-christie",
+  "n": "Clarissa Christie, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   28.38,
+   28.38,
+   47.5
+  ]
+ },
+ {
+  "id": "peao-delegado",
+  "n": "Delegado, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   30.033,
+   28.38,
+   47.5
+  ]
+ },
+ {
+  "id": "peao-fora-da-lei-de-tranca",
+  "n": "Fora da lei de trança, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   28.938,
+   28.38,
+   47.5
+  ]
+ },
+ {
+  "id": "peao-fora-da-lei-veterano",
+  "n": "Fora da lei veterano, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   29.235,
+   28.38,
+   47.5
+  ]
+ },
+ {
+  "id": "peao-grandalhao-de-porrete",
+  "n": "Grandalhão de porrete, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   36.522,
+   32.056,
+   41.491
+  ]
+ },
+ {
+  "id": "peao-grandalhao-de-sobretudo",
+  "n": "Grandalhão de sobretudo, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   30.11,
+   28.847,
+   47.5
+  ]
+ },
+ {
+  "id": "peao-jack-dawkins",
+  "n": "Jack Dawkins, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   29.329,
+   28.38,
+   47.498
+  ]
+ },
+ {
+  "id": "peao-jack-lacador",
+  "n": "Jack Laçador, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   29.459,
+   28.38,
+   47.5
+  ]
+ },
+ {
+  "id": "peao-jonathan-west",
+  "n": "Jonathan West, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   32.327,
+   28.38,
+   47.5
+  ]
+ },
+ {
+  "id": "peao-mulher-da-cidade",
+  "n": "Mulher da cidade, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   29.441,
+   28.38,
+   47.49
+  ]
+ },
+ {
+  "id": "peao-ptaysanwee",
+  "n": "Ptaysanwee, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   28.38,
+   28.38,
+   47.493
+  ]
+ },
+ {
+  "id": "peao-soldado-da-cavalaria",
+  "n": "Soldado da cavalaria, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   30.028,
+   28.38,
+   47.492
+  ]
+ },
+ {
+  "id": "peao-solomon-crowley",
+  "n": "Solomon Crowley, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   28.4,
+   28.4,
+   47.5
+  ]
+ },
+ {
+  "id": "peao-vaqueiro-fora-da-lei",
+  "n": "Vaqueiro fora da lei, peão",
+  "g": "Peões",
+  "peao": 1,
+  "t": "peca",
+  "mm": [
+   28.823,
+   28.432,
+   47.5
+  ]
+ },
+ {
+  "id": "poco",
+  "n": "Poço",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   89.944,
+   62.96,
+   85.295
+  ]
+ },
+ {
+  "id": "salao",
+  "n": "Saloon, salão",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   312.34,
+   244.76,
+   81
+  ],
+  "kit": "saloon",
+  "z": 0
+ },
+ {
+  "id": "pousada",
+  "n": "Saloon, pousada",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   312.34,
+   230.99,
+   75.6
+  ],
+  "kit": "saloon",
+  "z": 81
+ },
+ {
+  "id": "escritorio",
+  "n": "Saloon, escritório",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   293.09,
+   208.49,
+   67.5
+  ],
+  "kit": "saloon",
+  "z": 156.6
+ },
+ {
+  "id": "cobertura",
+  "n": "Saloon, telhado",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   147.85,
+   164.77,
+   57.65
+  ],
+  "kit": "saloon",
+  "z": 224.1
+ },
+ {
+  "id": "externa",
+  "n": "Saloon, escada externa",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   221.6,
+   78.81,
+   193.25
+  ],
+  "kit": "saloon",
+  "z": 0
+ },
+ {
+  "id": "celeiro-terreo",
+  "n": "Celeiro, térreo",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   344.343,
+   315.8,
+   106.976
+  ],
+  "kit": "celeiro",
+  "z": 0
+ },
+ {
+  "id": "celeiro-curral",
+  "n": "Celeiro, curral",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   148.7,
+   300,
+   42
+  ],
+  "kit": "celeiro",
+  "z": 0
+ },
+ {
+  "id": "celeiro-alto",
+  "n": "Celeiro, corpo alto",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   111.2,
+   307.2,
+   73.9
+  ],
+  "kit": "celeiro",
+  "z": 80
+ },
+ {
+  "id": "celeiro-telhado",
+  "n": "Celeiro, telhado",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   320.978,
+   314,
+   97.613
+  ],
+  "kit": "celeiro",
+  "z": 62.82
+ },
+ {
+  "id": "terreo",
+  "n": "Casa, térreo",
+  "g": "Casa 1880",
+  "t": "cenario",
+  "mm": [
+   136.47,
+   114.66,
+   47.07
+  ],
+  "kit": "casa",
+  "z": 0,
+  "s": 1.41
+ },
+ {
+  "id": "sotao",
+  "n": "Casa, sótão",
+  "g": "Casa 1880",
+  "t": "cenario",
+  "mm": [
+   134.42,
+   98.93,
+   36.65
+  ],
+  "kit": "casa",
+  "z": 47.06,
+  "s": 1.41
+ },
+ {
+  "id": "telhado",
+  "n": "Casa, telhado",
+  "g": "Casa 1880",
+  "t": "cenario",
+  "mm": [
+   147.87,
+   111.67,
+   58.72
+  ],
+  "kit": "casa",
+  "z": 51.26,
+  "s": 1.41
+ },
+ {
+  "id": "moeda",
+  "n": "Moeda de 1 real",
+  "g": "Tamanho de verdade",
+  "t": "peca",
+  "mm": [
+   27,
+   27,
+   1.95
+  ]
+ },
+ {
+  "id": "dado",
+  "n": "Dado de 16 mm",
+  "g": "Tamanho de verdade",
+  "t": "peca",
+  "mm": [
+   16,
+   16,
+   16
+  ]
+ },
+ {
+  "id": "carta",
+  "n": "Carta de baralho",
+  "g": "Tamanho de verdade",
+  "t": "peca",
+  "mm": [
+   63,
+   88,
+   0.6
+  ]
+ },
+ {
+  "id": "pilha",
+  "n": "Pilha AA",
+  "g": "Tamanho de verdade",
+  "t": "peca",
+  "mm": [
+   14.5,
+   14.5,
+   50.5
+  ]
+ },
+ {
+  "id": "pessoa",
+  "n": "Pessoa de 1,70 m",
+  "g": "Tamanho de verdade",
+  "t": "peca",
+  "mm": [
+   11,
+   11,
+   42.5
+  ]
+ }
+]
