@@ -59,7 +59,7 @@ function modelo(id) {
     const f = FICHA.get(id) || MINHAS.find(m => m.id === id), d = FICHA.has(id) ? await fetch(`modelos/${id}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }) : await G.leModelo(id);
     if (!d) throw new Error('sem malha'); const a = arrays(d), cores = d.pal?.map(h => new T.Color(h));
     const base = []; for (let i = 0; i < a.v.length; i += 3) base.push(i); // pontos de apoio do cenário
-    return { id, f: f || { n: 'Peça', mm: d.mm }, mm: d.mm, tipo: d.tipo, fis: d.fis, v: a.v, idx: a.f instanceof Uint32Array ? a.f : Uint32Array.from(a.f), geo: geometria(a, cores), cor: !!a.c, portas: (d.portas || []).map(p => { const q = arrays(p); return { ...p, geo: geometria(q) }; }) };
+    return { id, f: f || { n: 'Peça', mm: d.mm }, mm: d.mm, tipo: d.tipo, fis: d.fis, v: a.v, idx: a.f instanceof Uint32Array ? a.f : Uint32Array.from(a.f), geo: geometria(a, cores), cor: !!a.c, portas: (d.portas || []).map(p => { const q = arrays(p); return { ...p, geo: geometria(q, p.pal?.map(h => new T.Color(h))) }; }) };
   })().catch(e => { MOD.delete(id); throw e; }));
   return MOD.get(id);
 }
@@ -84,20 +84,20 @@ function corpo(p) { // refaz o corpo físico (ao criar, mudar escala ou tipo)
     p.corpo = W.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(t.x, t.y, t.z).setRotation(q));
     const v = m.v.map(x => x * s); guarda(W.createCollider(R.ColliderDesc.trimesh(v, m.idx).setFriction(.5).setRestitution(.1).setCollisionGroups(0x0002ffff), p.corpo));
     const n = v.length / 3, st = Math.max(1, Math.floor(n / 3000)), pts = []; for (let i = 0; i < n; i += st) pts.push(v[i * 3], v[i * 3 + 1], v[i * 3 + 2]); p.pts = pts;
-    for (const d of p.portas) { d.b = W.createRigidBody(R.RigidBodyDesc.kinematicPositionBased()); DONO.set(W.createCollider(R.ColliderDesc.cuboid(d.L * s / 20, .1, 2 * s).setTranslation(d.L * s / 20, d.s * .084, 2.4 * s).setFriction(.15).setCollisionGroups(0x00040001), d.b).handle, d); }
+    for (const d of p.portas) { d.b = W.createRigidBody(R.RigidBodyDesc.kinematicPositionBased()); const c = (d.caixa || [0, d.L, d.s * .84 / s - 1 / s, d.s * .84 / s + 1 / s, 4, 44]).map(v => v * s / 20); DONO.set(W.createCollider(R.ColliderDesc.cuboid(c[1] - c[0], c[3] - c[2], c[5] - c[4]).setTranslation(c[0] + c[1], c[2] + c[3], c[4] + c[5]).setFriction(.15).setCollisionGroups(0x00040001), d.b).handle, d); }
   }
   p.r = Math.max(...dims(p).slice(0, 2)) / 20; p.grupo.children[0].scale.setScalar(s); portas(p); p.parado = 0; suja();
 }
 function portas(p, dt = 0) { let mexe = false; if (!p.portas.length) return false; const t = vec(pos(p)), q = rot(p);
-  for (const d of p.portas) { const v = d.alvo - d.ang; if (v) { d.ang += Math.sign(v) * Math.min(Math.abs(v), dt * 3.4); mexe = true; }
-    const a = giroZ(d.a0 * Math.PI / 180 + d.ang), l = new T.Vector3(d.x * p.s / 10, d.y * p.s / 10, 0); d.look.position.set(d.x / 10, d.y / 10, 0); d.look.quaternion.copy(a);
+  for (const d of p.portas) { const v = d.alvo - d.ang; if (v) { d.ang += Math.sign(v) * Math.min(Math.abs(v), dt * (d.curso ? 9 : 3.4)); mexe = true; }
+    const a = giroZ(d.a0 * Math.PI / 180 + (d.curso ? 0 : d.ang)), dx = d.x / 10 + (d.curso ? d.ang : 0), l = new T.Vector3(dx * p.s, d.y * p.s / 10, 0); d.look.position.set(dx, d.y / 10, 0); d.look.quaternion.copy(a);
     if (d.b) { const w = l.applyQuaternion(q).add(t), r = q.clone().multiply(a); if (dt) { d.b.setNextKinematicTranslation(w); d.b.setNextKinematicRotation(r); } else { d.b.setTranslation(w, true); d.b.setRotation(r, true); } } }
   return mexe; }
 async function cria(o) { // o: { m, t, p, q, s, c, k, n, e, d }
   const m = await modelo(o.m), t = o.t || (m.fis ? m.tipo : 'cenario');
   const p = { id: o.id || novoId(), m: o.m, mod: m, t, s: o.s || m.f.s || 1, c: o.c || m.f.c || CORES[0], k: !!o.k, n: o.n || m.f.n, e: o.e ? new T.Quaternion(...o.e) : I.clone(), nota: o.nota, grupo: new T.Group(), portas: [], parado: 0 };
   const corpoV = new T.Group(), mt = new T.MeshStandardMaterial({ roughness: .82, flatShading: true, ...(m.cor ? { vertexColors: true } : { color: p.c }) }), x = new T.Mesh(m.geo, mt); corpoV.add(x);
-  p.portas = m.portas.map((d, i) => { const l = new T.Mesh(d.geo, mt); corpoV.add(l); const ab = d.s * d.abre * Math.PI / 180, ang = o.d?.[i] ?? ab; return { ...d, look: l, ab, ang, alvo: ang, porta: p }; });
+  p.portas = m.portas.map((d, i) => { const l = new T.Mesh(d.geo, mt); corpoV.add(l); const un = d.curso ? .1 : d.s * Math.PI / 180, ab = un * (d.curso || d.abre), ang = o.d?.[i] ?? (d.ini == null ? ab : un * d.ini); return { ...d, look: l, ab, ang, alvo: ang, porta: p }; });
   corpoV.children.forEach(l => l.castShadow = l.receiveShadow = true); p.mat = mt; p.grupo.add(corpoV); sc.add(p.grupo); P.set(p.id, p); corpo(p);
   if (o.p) poe(p, o.p[0], o.p[1], o.p[2], o.q ? new T.Quaternion(...o.q) : I); return p;
 }
@@ -239,12 +239,16 @@ function toca(e, tol = .5) { mira(e); const o = raio.ray.origin, d = raio.ray.di
   if (perto) return perto; return h ? { pt: raio.ray.at(h.timeOfImpact, new T.Vector3()) } : null; }
 let gesto = null;
 el.addEventListener('pointerdown', e => { if (presa || e.button > 0) return; if (gesto) { gesto = null; return; } const h = toca(e, e.pointerType === 'touch' ? 1.2 : .5); const mais = varias || e.ctrlKey || e.metaKey || e.shiftKey; gesto = { id: e.pointerId, x: e.clientX, y: e.clientY, h, mais: mais && !medindo };
-  const p = h?.p; if (medindo || !p) return; if (p.k ? !gesto.mais : !gesto.mais && !turma.has(p) && (h.d || (!solta(p) && sel !== p))) return;
+  const p = h?.p; if (medindo || !p) return; if (h.d && !gesto.mais && !turma.has(p)) { e.stopImmediatePropagation(); oc.enabled = false; el.setPointerCapture(e.pointerId); gesto.folha = h.d; return; } if (p.k ? !gesto.mais : !gesto.mais && !turma.has(p) && (h.d || (!solta(p) && sel !== p))) return;
   e.stopImmediatePropagation(); oc.enabled = false; el.setPointerCapture(e.pointerId); if (!p.k) gesto.leva = p; }, true);
 el.addEventListener('pointermove', e => {
   if (gesto?.leva && !presa && e.pointerId === gesto.id && Math.hypot(e.clientX - gesto.x, e.clientY - gesto.y) > 5) { const p = gesto.leva, t = pos(p); marca(); if (gesto.mais && !turma.has(p)) soma(p); pega(p, { id: e.pointerId, h: gesto.h.pt.z, dx: t.x - gesto.h.pt.x, dy: t.y - gesto.h.pt.y }); }
+  if (gesto?.folha && e.pointerId === gesto.id && (gesto.andou || Math.hypot(e.clientX - gesto.x, e.clientY - gesto.y) > 5)) return puxaFolha(e);
   if (!presa || e.pointerId !== presa.id) { if (!gesto && !puxa && e.pointerType === 'mouse' && !e.buttons) { const h = toca(e); el.style.cursor = medindo ? 'crosshair' : h?.p && !h.p.k && (h.d || solta(h.p) || sel === h.p) ? 'grab' : h?.p ? 'pointer' : ''; } return; }
   segue(e); });
+/** d.ang é radiano na porta que gira e cm na de correr; arrastar uma porta: a que gira acompanha o dedo em volta do ímã, a de correr desliza no trilho */
+function puxaFolha(e) { const d = gesto.folha, p = d.porta; mira(e); pl.set(Z, -gesto.h.pt.z); if (!raio.ray.intersectPlane(pl, hp) || hp.distanceTo(cam.position) > 520) return; const v = hp.clone().sub(vec(pos(p))).applyQuaternion(rot(p).invert()).divideScalar(p.s), a = Math.min(0, d.ab), b = Math.max(0, d.ab), m = d.curso ? v.x : Math.atan2(v.y - d.y / 10, v.x - d.x / 10);
+  if (!gesto.andou) { marca(); gesto.andou = true; gesto.m = m; gesto.v = d.ang; return; } let k = m - gesto.m; if (!d.curso) k = Math.atan2(Math.sin(k), Math.cos(k)); gesto.m = m; gesto.v += k; d.alvo = T.MathUtils.clamp(gesto.v, a, b); suja(); }
 /** monta o grupo que anda junto: cada peça guarda sua posição, e o que está em cima de um cenário vai preso a ele */
 function forma(x, y) { const s = new Set([...turma].filter(p => !p.k)), ordem = l => l.sort((a, b) => pos(a).z - pos(b).z || BIB.findIndex(f => f.id === a.m) - BIB.findIndex(f => f.id === b.m)); for (const p of [...s]) if (!solta(p)) for (const o of carga(p)) s.add(o);
   const l = ordem([...s]).map(p => { const t = pos(p); return { p, x: t.x, y: t.y, z: t.z, q: rot(p) }; }), de = new Map(l.map(i => [i.p, i])); for (const i of l) if (!solta(i.p) && !i.em) for (const o of carga(i.p)) { const k = de.get(o); if (k && k !== i && !k.em && k.p !== i.em?.p) k.em = i; }
@@ -263,7 +267,7 @@ function segue(e) { if (presa.novo && !(S.chao && S.grav && solta(presa.p))) { c
 function solte() { const { p, junto } = presa; if (presa.g) { const g = presa.g; levaTurma(g, presa.x, presa.y); presa = null; oc.enabled = true; el.style.cursor = ''; pousaTurma(g); mostraTurma(); return salva(); } if (!solta(p)) carrega(1); presa = null; oc.enabled = true; anel.visible = false; el.style.cursor = '';
   if (solta(p)) { if (S.chao && S.grav) { p.corpo.setGravityScale(1, true); const v = p.corpo.linvel(); p.corpo.setLinvel({ x: v.x * .15, y: v.y * .15, z: 0 }, true); } else { for (let i = 0; i < p.corpo.numColliders(); i++) p.corpo.collider(i).setEnabled(true); if (S.grav) p.corpo.setBodyType(R.RigidBodyType.Dynamic, true); const l = p.pouso; if (l) poe(p, l.x, l.y, S.grav ? l.z - fundo(p, rot(p)) + .35 : pos(p).z); } p.parado = 0; } else acorda();
   $('sel').hidden = !sel; painel(); suja(); salva(); }
-const fimGesto = e => { if (presa && e.pointerId === presa.id) { solte(); gesto = null; return; } if (!gesto || e.pointerId !== gesto.id) return; const g = gesto; gesto = null; oc.enabled = true; if (e.type === 'pointercancel' || Math.hypot(e.clientX - g.x, e.clientY - g.y) > 6) return;
+const fimGesto = e => { if (presa && e.pointerId === presa.id) { solte(); gesto = null; return; } if (!gesto || e.pointerId !== gesto.id) return; const g = gesto; gesto = null; oc.enabled = true; if (g.andou) return salva(); if (e.type === 'pointercancel' || Math.hypot(e.clientX - g.x, e.clientY - g.y) > 6) return;
   if (medindo) return mede(e); if (g.mais) { if (g.h?.p) soma(g.h.p); return; } if (g.h?.d) { marca(); g.h.d.alvo = Math.abs(g.h.d.alvo) > .1 ? 0 : g.h.d.ab; suja(); return salva(); } const era = S.mesa; escolhe(g.h?.p || null); if (!g.h?.p) mesaSel(!!g.h && !era); };
 for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, fimGesto);
 el.addEventListener('wheel', e => { if (presa) { e.preventDefault(); e.stopImmediatePropagation(); giraPresa(-Math.sign(e.deltaY) * Math.PI / 18); } }, { passive: false, capture: true });
@@ -408,7 +412,8 @@ const aros = []; function desenha() {
   if (fita.visible) rotulo('fita', pontos[0].clone().lerp(pontos[1], .5), `${fmt(pontos[0].distanceTo(pontos[1]) * 10)} mm`, true); if (puxaB) { const [w, h] = tam(), q = puxaB.a.q; rotulo('mesa', new T.Vector3(q[0], q[1], 3.2), `${fmt(w, 0)} × ${fmt(h, 0)} cm${puxaB.peca ? ', encostou numa peça' : ''}`, true); } mesaG.children[0].material.color.set(S.mesa ? '#b98a45' : '#5a3823'); alcas();
   for (const [k, d] of rots) if (!d.viva) { d.remove(); rots.delete(k); }
   ren.render(sc, cam); }
-function quadroA(now) { requestAnimationFrame(quadroA); const dt = Math.min(.05, (now - ult) / 1000); ult = now; oc.update(); if (quebrou) return; const m = mexendo();
+let parada = false; function quadroA(now) { requestAnimationFrame(quadroA); const dt = Math.min(.05, (now - ult) / 1000); ult = now; oc.update(); if (quebrou) return; const m = mexendo();
+  if (!vivo) parada = false; else if (!m && !parada) { parada = true; try { W.step(); } catch (e) { console.error(e); } } // mesa sem nada caindo: um passo põe prédio e porta novos ao alcance do toque
   if (m) try { if (presa) carrega(dt); acc += dt * (S.lenta && !presa ? .25 : 1); const n = Math.min(8, Math.floor(acc * 120)); acc = Math.min(acc - n / 120, .05); passo(n); suja(); } catch (e) { quebrou = true; console.error(e); return avisa('A física travou. Recarregue a página: a mesa volta como estava no último salvamento.', 0); } if (now - lento > 140 && (m || vivo)) { lento = now; cabe(); } if (vivo > 0) { vivo--; desenha(); } }
 new ResizeObserver(() => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); suja(); }).observe(el);
 cam.aspect = el.clientWidth / el.clientHeight || 1;
