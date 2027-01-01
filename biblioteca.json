@@ -500,6 +500,71 @@
   "z": 62.82
  },
  {
+  "id": "latrina-corpo",
+  "n": "Banheiro, corpo",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   47.6,
+   69.6,
+   78.68
+  ],
+  "kit": "latrina",
+  "z": 0
+ },
+ {
+  "id": "latrina-telhado",
+  "n": "Banheiro, telhado",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   55.527,
+   63,
+   20.194
+  ],
+  "kit": "latrina",
+  "z": 61.85
+ },
+ {
+  "id": "casaverde-terreo",
+  "n": "Casa verde, térreo",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   172,
+   342,
+   69.4
+  ],
+  "kit": "casaverde",
+  "z": 0
+ },
+ {
+  "id": "casaverde-moveis",
+  "n": "Casa verde, móveis",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   152.3,
+   277,
+   69
+  ],
+  "kit": "casaverde",
+  "z": 9
+ },
+ {
+  "id": "casaverde-telhado",
+  "n": "Casa verde, telhado",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   190.437,
+   324,
+   54.922
+  ],
+  "kit": "casaverde",
+  "z": 61
+ },
+ {
   "id": "terreo",
   "n": "Casa, térreo",
   "g": "Casa 1880",
