@@ -565,6 +565,45 @@
   "z": 61
  },
  {
+  "id": "armazem-terreo",
+  "n": "Armazém, térreo",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   198,
+   227.15,
+   71.15
+  ],
+  "kit": "armazem",
+  "z": 0
+ },
+ {
+  "id": "armazem-moveis",
+  "n": "Armazém, mercadorias",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   183.973,
+   187.961,
+   50
+  ],
+  "kit": "armazem",
+  "z": 10.5
+ },
+ {
+  "id": "armazem-telhado",
+  "n": "Armazém, telhado",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   214.119,
+   214.517,
+   64.349
+  ],
+  "kit": "armazem",
+  "z": 64.55
+ },
+ {
   "id": "terreo",
   "n": "Casa, térreo",
   "g": "Casa 1880",
