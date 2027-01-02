@@ -383,6 +383,50 @@
   ]
  },
  {
+  "id": "poste-80",
+  "n": "Poste de 80 mm",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   30,
+   30,
+   80
+  ]
+ },
+ {
+  "id": "poste-104",
+  "n": "Poste de 104 mm",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   30,
+   30,
+   104
+  ]
+ },
+ {
+  "id": "poste-130",
+  "n": "Poste de 130 mm",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   36,
+   36,
+   130
+  ]
+ },
+ {
+  "id": "poste-160",
+  "n": "Poste de 160 mm",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   36,
+   36,
+   160
+  ]
+ },
+ {
   "id": "salao",
   "n": "Saloon, salão",
   "g": "Passo das Almas",
