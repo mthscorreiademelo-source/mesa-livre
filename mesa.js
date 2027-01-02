@@ -340,7 +340,7 @@ addEventListener('keydown', e => { if (/INPUT|TEXTAREA/.test(e.target.tagName) |
 
 // ---------- biblioteca
 const cartao = m => `<div class="caixa"><button class="item" data-m="${esc(m.id)}">${m.g ? `<img src="mini/${m.id}.jpg" alt="" loading="lazy" draggable="false">` : `<b>${fmt(m.mm[2], 0)} mm</b>`}<span>${esc(m.n)}</span></button>${m.g ? '' : `<button class="x" data-x="${esc(m.id)}" aria-label="Apagar ${esc(m.n)}">✕</button>`}</div>`;
-const KIT = { saloon: 'Saloon Três Damas', barbearia: 'Barbearia', igreja: 'Igreja', esperanca: 'Igreja de Boa Esperança', armazem: 'Armazém', celeiro: 'Estábulo', casaverde: 'Casa verde', latrina: 'Banheiro', casa: 'Casa 1880' };
+const KIT = { saloon: 'Saloon Três Damas', telegrafo: 'Telégrafo', barbearia: 'Barbearia', igreja: 'Igreja', esperanca: 'Igreja de Boa Esperança', armazem: 'Armazém', celeiro: 'Estábulo', casaverde: 'Casa verde', latrina: 'Banheiro', casa: 'Casa 1880' };
 function prateleira() { const grade = l => `<div class="grade">${l.map(cartao).join('')}</div>`, todo = k => `<button data-k="${k}">Montar inteiro</button>`;
   const grupo = g => { const l = BIB.filter(b => b.g === g), ks = [...new Set(l.map(b => b.kit).filter(Boolean))], soltas = l.filter(b => !b.kit); if (ks.length === 1 && !soltas.length) return `<h2>${g}${todo(ks[0])}</h2>` + grade(l);
     return `<h2>${g}</h2>` + (soltas.length ? grade(soltas) : '') + ks.map(k => `<h3>${KIT[k]}${todo(k)}</h3>` + grade(l.filter(b => b.kit === k))).join(''); };

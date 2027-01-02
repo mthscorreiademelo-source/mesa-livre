@@ -643,6 +643,45 @@
   "z": 57.05
  },
  {
+  "id": "telegrafo-terreo",
+  "n": "Telégrafo, térreo",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   159.9,
+   149.3,
+   107.1
+  ],
+  "kit": "telegrafo",
+  "z": 0
+ },
+ {
+  "id": "telegrafo-moveis",
+  "n": "Telégrafo, móveis",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   138.1,
+   134.75,
+   59.7
+  ],
+  "kit": "telegrafo",
+  "z": 12
+ },
+ {
+  "id": "telegrafo-telhado",
+  "n": "Telégrafo, telhado",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   162.755,
+   144.955,
+   62.802
+  ],
+  "kit": "telegrafo",
+  "z": 67.55
+ },
+ {
   "id": "barbearia-terreo",
   "n": "Barbearia, térreo",
   "g": "Passo das Almas",
