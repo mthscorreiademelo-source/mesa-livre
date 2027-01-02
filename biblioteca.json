@@ -389,7 +389,7 @@
   "t": "cenario",
   "mm": [
    312.34,
-   244.76,
+   245.96,
    81
   ],
   "kit": "saloon",
@@ -402,7 +402,7 @@
   "t": "cenario",
   "mm": [
    312.34,
-   230.99,
+   231.03,
    75.6
   ],
   "kit": "saloon",
@@ -416,7 +416,7 @@
   "mm": [
    293.09,
    208.49,
-   67.5
+   75.51
   ],
   "kit": "saloon",
   "z": 156.6
@@ -449,7 +449,7 @@
  },
  {
   "id": "celeiro-terreo",
-  "n": "Celeiro, térreo",
+  "n": "Estábulo, térreo",
   "g": "Passo das Almas",
   "t": "cenario",
   "mm": [
@@ -462,7 +462,7 @@
  },
  {
   "id": "celeiro-curral",
-  "n": "Celeiro, curral",
+  "n": "Estábulo, curral",
   "g": "Passo das Almas",
   "t": "cenario",
   "mm": [
@@ -475,7 +475,7 @@
  },
  {
   "id": "celeiro-alto",
-  "n": "Celeiro, corpo alto",
+  "n": "Estábulo, corpo alto",
   "g": "Passo das Almas",
   "t": "cenario",
   "mm": [
@@ -488,7 +488,7 @@
  },
  {
   "id": "celeiro-telhado",
-  "n": "Celeiro, telhado",
+  "n": "Estábulo, telhado",
   "g": "Passo das Almas",
   "t": "cenario",
   "mm": [
@@ -563,6 +563,45 @@
   ],
   "kit": "casaverde",
   "z": 61
+ },
+ {
+  "id": "barbearia-terreo",
+  "n": "Barbearia, térreo",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   123.2,
+   207.2,
+   69.25
+  ],
+  "kit": "barbearia",
+  "z": 0
+ },
+ {
+  "id": "barbearia-moveis",
+  "n": "Barbearia, móveis",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   109.3,
+   148.2,
+   53.8
+  ],
+  "kit": "barbearia",
+  "z": 9.5
+ },
+ {
+  "id": "barbearia-telhado",
+  "n": "Barbearia, telhado",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   138.432,
+   176,
+   38.121
+  ],
+  "kit": "barbearia",
+  "z": 64
  },
  {
   "id": "armazem-terreo",
