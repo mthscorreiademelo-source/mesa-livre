@@ -427,6 +427,28 @@
   ]
  },
  {
+  "id": "parada",
+  "n": "Parada da diligência",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   78,
+   30,
+   55.4
+  ]
+ },
+ {
+  "id": "diligencia",
+  "n": "Diligência",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   99.283,
+   49.716,
+   64.982
+  ]
+ },
+ {
   "id": "salao",
   "n": "Saloon, salão",
   "g": "Passo das Almas",
