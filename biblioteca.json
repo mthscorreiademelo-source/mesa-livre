@@ -565,6 +565,45 @@
   "z": 61
  },
  {
+  "id": "igreja-terreo",
+  "n": "Igreja, térreo",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   165.7,
+   224.1,
+   81.52
+  ],
+  "kit": "igreja",
+  "z": 0
+ },
+ {
+  "id": "igreja-moveis",
+  "n": "Igreja, móveis",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   150.1,
+   153.8,
+   46.7
+  ],
+  "kit": "igreja",
+  "z": 10
+ },
+ {
+  "id": "igreja-telhado",
+  "n": "Igreja, telhado",
+  "g": "Passo das Almas",
+  "t": "cenario",
+  "mm": [
+   178.164,
+   216,
+   134.307
+  ],
+  "kit": "igreja",
+  "z": 62.49
+ },
+ {
   "id": "barbearia-terreo",
   "n": "Barbearia, térreo",
   "g": "Passo das Almas",
