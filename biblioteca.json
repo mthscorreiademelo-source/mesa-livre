@@ -604,6 +604,45 @@
   "z": 62.49
  },
  {
+  "id": "esperanca-terreo",
+  "n": "Igreja de Boa Esperança, térreo",
+  "g": "Boa Esperança",
+  "t": "cenario",
+  "mm": [
+   181.3,
+   285.3,
+   154.6
+  ],
+  "kit": "esperanca",
+  "z": 0
+ },
+ {
+  "id": "esperanca-moveis",
+  "n": "Igreja de Boa Esperança, móveis",
+  "g": "Boa Esperança",
+  "t": "cenario",
+  "mm": [
+   163.4,
+   231.8,
+   46.7
+  ],
+  "kit": "esperanca",
+  "z": 14
+ },
+ {
+  "id": "esperanca-telhado",
+  "n": "Igreja de Boa Esperança, telhado",
+  "g": "Boa Esperança",
+  "t": "cenario",
+  "mm": [
+   194.082,
+   257.8,
+   189.85
+  ],
+  "kit": "esperanca",
+  "z": 57.05
+ },
+ {
   "id": "barbearia-terreo",
   "n": "Barbearia, térreo",
   "g": "Passo das Almas",
